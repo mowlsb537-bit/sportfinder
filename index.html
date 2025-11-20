@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WLSB SportFinder</title>
+    <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN --><script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Styles for better visual appeal */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .icon-container {
+            display: inline-block;
+        }
+        /* Stellt sicher, dass das body/root Element mindestens die Höhe des Viewports hat */
+        #root {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/javascript">
+        // Dummy Daten aus der CSV-Datei
+        const sportsData = [
+            { id: 1, sport: "Fußball", title: "Bambini-Kicker", description: "Spielerisches Training für die Kleinsten", age: "Kinder (4-6)", day: "Montag", start: "15:30", end: "16:30", location: "Sportplatz Nord", address: "Nordstraße 1", email: "jugend@fc-musterstadt.de", phone: "0171-1234567" },
+            { id: 2, sport: "Yoga", title: "Hatha Yoga", description: "Entspannung und Dehnung für den Rücken", age: "Erwachsene", day: "Dienstag", start: "18:00", end: "19:30", location: "Gemeindehaus Mitte", address: "Hauptstraße 45", email: "yoga@verein-aktiv.de", phone: "0160-9876543" },
+            { id: 3, sport: "Basketball", title: "U16 Training", description: "Leistungstraining für Jugendliche", age: "Jugendliche (14-16)", day: "Mittwoch", start: "17:00", end: "19:00", location: "Halle West", address: "Westring 12", email: "basketball@korbjaeger.de", phone: "0172-5555555" },
+            { id: 4, sport: "Turnen", title: "Eltern-Kind-Turnen", description: "Bewegungslandschaften erkunden", age: "Kinder (2-4)", day: "Donnerstag", start: "16:00", end: "17:00", location: "Turnhalle Süd", address: "Südallee 88", email: "turnen@tsg-stadt.de", phone: "0151-2223334" },
+            { id: 5, sport: "Schwimmen", title: "Seniorenschwimmen", description: "Wassergymnastik und freies Schwimmen", age: "Erwachsene", day: "Freitag", start: "10:00", end: "11:00", location: "Stadtbad", address: "Badweg 3", email: "info@schwimmclub.de", phone: "030-123456" },
+            { id: 6, sport: "Volleyball", title: "Mixed Hobbytruppe", description: "Just for Fun Volleyball", age: "Erwachsene", day: "Montag", start: "20:00", end: "22:00", location: "Schulsporthalle", address: "Schulweg 5", email: "volleyball@hobby-sport.de", phone: "0175-8888888" },
+            { id: 7, sport: "Leichtathletik", title: "Lauftreff Jugend", description: "Ausdauertraining im Park", age: "Jugendliche (12-18)", day: "Dienstag", start: "17:30", end: "19:00", location: "Stadtpark Stadion", address: "Parkstraße 1", email: "lauf@leichtathletik-club.de", phone: "0162-4444444" },
+            { id: 8, sport: "Tischtennis", title: "Anfänger Kids", description: "Grundlagen des Tischtennis", age: "Kinder (8-12)", day: "Mittwoch", start: "16:30", end: "18:00", location: "Vereinsheim Ost", address: "Ostend 22", email: "tt@pingpong-verein.de", phone: "0157-7777777" },
+            { id: 9, sport: "Zumba", title: "Zumba Fitness", description: "Tanz-Workout zu lateinamerikanischen Rhythmen", age: "Erwachsene", day: "Donnerstag", start: "19:00", end: "20:00", location: "Tanzsaal Kulturhaus", address: "Marktplatz 1", email: "zumba@fitness-fun.de", phone: "0176-9999999" },
+            { id: 10, sport: "Judo", title: "Judo für Einsteiger", description: "Fallen, Werfen, Halten", age: "Kinder (6-10)", day: "Freitag", start: "15:00", end: "16:30", location: "Dojo Kampfsportzentrum", address: "Ringstraße 10", email: "judo@kampfsport-ev.de", phone: "0170-1112223" },
+            { id: 11, sport: "Handball", title: "C-Jugend", description: "Mannschaftstraining", age: "Jugendliche (12-14)", day: "Montag", start: "17:30", end: "19:00", location: "Halle West", address: "Westring 12", email: "handball@hsg-stadt.de", phone: "0171-3333333" },
+            { id: 12, sport: "Pilates", title: "Matten-Pilates", description: "Kräftigung der Tiefenmuskulatur", age: "Erwachsene", day: "Mittwoch", start: "09:00", end: "10:00", location: "Studio Balance", address: "Seeweg 7", email: "pilates@studio-balance.de", phone: "0159-0000001" },
+            { id: 13, sport: "Fußball", title: "Alte Herren", description: "Lockeres Kicken", age: "Erwachsene", day: "Mittwoch", start: "19:30", end: "21:00", location: "Sportplatz Nord", address: "Nordstraße 1", email: "alteherren@fc-musterstadt.de", phone: "0171-1234568" },
+            { id: 14, sport: "Tanzen", title: "Hip Hop Teens", description: "Choreografien und Moves", age: "Jugendliche (13-17)", day: "Donnerstag", start: "17:30", end: "19:00", location: "Tanzschule Beat", address: "Bahnhofstraße 2", email: "hiphop@tanz-beat.de", phone: "0163-5551234" },
+            { id: 15, sport: "Badminton", title: "Freies Spiel", description: "Für alle Spielstärken", age: "Erwachsene", day: "Freitag", start: "18:00", end: "20:00", location: "Schulsporthalle", address: "Schulweg 5", email: "badminton@federball-club.de", phone: "0177-8881111" },
+            { id: 16, sport: "Boxen", title: "Fit-Boxen", description: "Konditionstraining ohne Sparring", age: "Erwachsene", day: "Dienstag", start: "19:30", end: "21:00", location: "Boxkeller", address: "Unterer Graben 4", email: "boxen@fight-club.de", phone: "0152-2222222" },
+            { id: 17, sport: "Kinderturnen", title: "Abenteuer Sport", description: "Geräteturnen spielerisch", age: "Kinder (5-8)", day: "Montag", start: "16:00", end: "17:30", location: "Turnhalle Süd", address: "Südallee 88", email: "kinder@tsg-stadt.de", phone: "0151-2223335" },
+            { id: 18, sport: "Karate", title: "Karate Kids", description: "Disziplin und Technik", age: "Kinder (7-12)", day: "Donnerstag", start: "16:30", end: "18:00", location: "Dojo Kampfsportzentrum", address: "Ringstraße 10", email: "karate@kampfsport-ev.de", phone: "0170-1112224" },
+            { id: 19, sport: "Rudern", title: "Schnupperkurs", description: "Einführung in das Rudern", age: "Jugendliche (14-18)", day: "Samstag", start: "10:00", end: "12:00", location: "Bootshaus am See", address: "Uferpromenade 1", email: "rudern@wassersport-ev.de", phone: "0178-9990000" },
+            { id: 20, sport: "Schach", title: "Schach für Senioren", description: "Gedächtnistraining und Spiel", age: "Erwachsene", day: "Dienstag", start: "15:00", end: "17:00", location: "Bürgerzentrum", address: "Kirchplatz 3", email: "schach@denksport-club.de", phone: "030-987654" },
+        ];
+
+        let filters = {
+            sport: "",
+            location: "",
+            day: "",
+            age: "",
+            search: ""
+        };
+        let isFilterOpen = false;
+
+        const rootElement = document.getElementById('root');
+        const primaryColorText = 'text-orange-600';
+        const primaryColorBg = 'bg-orange-600';
+        const primaryRing = 'ring-orange-500';
+
+        // --- Hilfsfunktionen für das Rendering ---
+        
+        // Funktion zur Erstellung des Badge-Elements
+        function createBadge(text, type) {
+            let colorClasses;
+            let ageGroup = type === 'age' ? text.split('(')[0].trim() : text;
+
+            if (type === 'sport') {
+                colorClasses = "bg-orange-100 text-orange-800";
+            } else if (ageGroup === 'Kinder' || ageGroup === 'Kinderturnen') {
+                colorClasses = "bg-green-100 text-green-800";
+            } else if (ageGroup === 'Jugendliche' || ageGroup === 'Jugend') {
+                colorClasses = "bg-purple-100 text-purple-800";
+            } else {
+                colorClasses = "bg-red-100 text-red-800";
+            }
+
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${colorClasses}">${text}</span>`;
+        }
+
+        // Funktion zur Erstellung des Icon-Elements (mit Lucide)
+        function createIcon(name, classes) {
+            if (typeof lucide === 'undefined' || !lucide.icons || !lucide.icons[name] || typeof lucide.icons[name].toSvg !== 'function') {
+                return `<div class="${classes} icon-container text-slate-400 p-0.5" style="width: 20px; height: 20px;"></div>`; 
+            }
+            const iconElement = lucide.icons[name];
+            const svgString = iconElement.toSvg({ class: `w-5 h-5` });
+            return `<div class="${classes} icon-container">${svgString}</div>`;
+        }
+
+        // --- Filterlogik ---
+        function getFilteredCourses() {
+            return sportsData.filter(course => {
+                const matchSport = filters.sport ? course.sport === filters.sport : true;
+                const matchLocation = filters.location ? course.location === filters.location : true;
+                const matchDay = filters.day ? course.day === filters.day : true;
+                
+                const matchAge = filters.age ? course.age.toLowerCase().includes(filters.age.toLowerCase()) : true;
+                
+                const matchSearch = filters.search.trim()
+                    ? course.title.toLowerCase().includes(filters.search.toLowerCase()) || 
+                      course.description.toLowerCase().includes(filters.search.toLowerCase()) ||
+                      course.sport.toLowerCase().includes(filters.search.toLowerCase())
+                    : true;
+
+                return matchSport && matchLocation && matchDay && matchAge && matchSearch;
+            });
+        }
+
+        // --- Handler Funktionen ---
+        window.app = {
+            handleFilterChange: (type, value) => {
+                filters[type] = value;
+                render();
+            },
+            clearFilters: () => {
+                filters = { sport: "", location: "", day: "", age: "", search: "" };
+                render();
+            },
+            toggleFilterOpen: () => {
+                isFilterOpen = !isFilterOpen;
+                render();
+            }
+        };
+
+        // --- Komponenten Rendering ---
+        
+        function renderSelect(type, label, options, currentFilter) {
+            const optionsHtml = options.map(opt => 
+                `<option value="${opt}" ${opt === currentFilter ? 'selected' : ''}>${opt}</option>`
+            ).join('');
+
+            return `
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">${label}</label>
+                    <select 
+                        onchange="window.app.handleFilterChange('${type}', this.value)"
+                        class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 ${primaryRing} focus:border-orange-500 outline-none"
+                    >
+                        <option value="">Alle ${label}n</option>
+                        ${optionsHtml}
+                    </select>
+                </div>
+            `;
+        }
+
+        function renderHeader() {
+            // KEIN LOGO MEHR - stattdessen das ursprüngliche User-Icon
+            return `
+                <header class="${primaryColorBg} text-white shadow-lg sticky top-0 z-10">
+                    <div class="max-w-6xl mx-auto px-4 py-4">
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                            <h1 class="text-2xl font-bold flex items-center gap-3">
+                                <!-- Ursprüngliches User-Icon wiederhergestellt --><span class="bg-white text-orange-600 p-1.5 rounded-lg">
+                                    ${createIcon('user', 'w-6 h-6')}
+                                </span>
+                                WLSB SportFinder
+                            </h1>
+                            
+                            <div class="relative w-full md:w-96">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    ${createIcon('search', 'text-orange-200')}
+                                </div>
+                                <input
+                                    type="text"
+                                    placeholder="Kurs, Sportart suchen..."
+                                    class="block w-full pl-10 pr-3 py-2 border-none rounded-full bg-orange-700 text-white placeholder-orange-200 focus:ring-2 focus:ring-white focus:bg-orange-800 transition-colors"
+                                    value="${filters.search}"
+                                    oninput="window.app.handleFilterChange('search', this.value)"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            `;
+        }
+
+        function renderFilterSection() {
+            // Datengrundlage für Filter
+            const uniqueSports = [...new Set(sportsData.map(item => item.sport))].sort();
+            const uniqueLocations = [...new Set(sportsData.map(item => item.location))].sort();
+            const uniqueDays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"].filter(day => sportsData.some(d => d.day === day));
+            const uniqueAgeGroups = ["Kinder", "Jugendliche", "Erwachsene"];
+
+            const activeFilterCount = Object.values(filters).filter(Boolean).length;
+
+            // Mobile Filter Toggle
+            const mobileToggle = `
+                <div class="md:hidden mb-4">
+                    <button 
+                        onclick="window.app.toggleFilterOpen()"
+                        class="w-full flex items-center justify-between bg-white p-3 rounded-lg shadow-sm border border-slate-200"
+                    >
+                        <span class="flex items-center gap-2 font-medium text-slate-700">
+                            ${createIcon('filter', 'w-4 h-4')} Filteroptionen
+                        </span>
+                        ${activeFilterCount > 0 ? `<span class="bg-orange-100 text-orange-700 text-xs font-bold px-2 py-1 rounded-full">${activeFilterCount} aktiv</span>` : ''}
+                    </button>
+                </div>
+            `;
+
+            // Filter Block
+            const filterBlock = `
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-8 ${isFilterOpen ? 'block' : 'hidden md:block'}">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                            ${createIcon('filter', primaryColorText)} Angebote filtern
+                        </h2>
+                        ${activeFilterCount > 0 ? `
+                            <button 
+                                onclick="window.app.clearFilters()"
+                                class="text-sm text-red-500 hover:text-red-700 hover:underline flex items-center gap-1"
+                            >
+                                ${createIcon('x', 'w-3 h-3')} Filter zurücksetzen
+                            </button>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${renderSelect('sport', 'Sportart', uniqueSports, filters.sport)}
+                        ${renderSelect('location', 'Ort / Halle', uniqueLocations, filters.location)}
+                        ${renderSelect('day', 'Wochentag', uniqueDays, filters.day)}
+                        ${renderSelect('age', 'Altersgruppe', uniqueAgeGroups, filters.age)}
+                    </div>
+                </div>
+            `;
+
+            return mobileToggle + filterBlock;
+        }
+
+        function renderCards(courses) {
+            if (courses.length === 0) {
+                return `
+                    <div class="col-span-1 md:col-span-3 text-center py-12 bg-white rounded-xl border border-dashed border-slate-300">
+                        <div class="inline-flex bg-slate-100 p-4 rounded-full mb-4">
+                            ${createIcon('search', 'text-slate-400 w-8 h-8')}
+                        </div>
+                        <h3 class="text-lg font-medium text-slate-900">Keine Angebote gefunden</h3>
+                        <p class="text-slate-500 mt-1">Versuche, deine Filterkriterien anzupassen.</p>
+                        <button 
+                            onclick="window.app.clearFilters()"
+                            class="mt-4 ${primaryColorText} font-medium hover:underline"
+                        >
+                            Alle Filter löschen
+                        </button>
+                    </div>
+                `;
+            }
+
+            return courses.map(course => {
+                const phoneLink = `tel:${course.phone.replace(/[^+\d]/g, '')}`;
+                
+                return `
+                    <div key="${course.id}" class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden border border-slate-100 flex flex-col">
+                        
+                        <!-- Card Header --><div class="p-5 border-b border-slate-100">
+                            <div class="flex justify-between items-start mb-2">
+                                ${createBadge(course.sport, 'sport')}
+                                ${createBadge(course.age, 'age')}
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-1">${course.title}</h3>
+                            <p class="text-slate-500 text-sm line-clamp-2 h-10">${course.description}</p>
+                        </div>
+
+                        <!-- Card Details --><div class="p-5 space-y-3 flex-grow">
+                            <!-- Zeit und Ort --><div class="flex items-start gap-3 text-slate-600">
+                                ${createIcon('calendar', `mt-0.5 ${primaryColorText} shrink-0`)}
+                                <span class="text-sm font-medium">${course.day}</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-slate-600">
+                                ${createIcon('clock', `mt-0.5 ${primaryColorText} shrink-0`)}
+                                <span class="text-sm">${course.start} - ${course.end} Uhr</span>
+                            </div>
+                            <div class="flex items-start gap-3 text-slate-600">
+                                ${createIcon('map-pin', `mt-0.5 ${primaryColorText} shrink-0`)}
+                                <div class="text-sm">
+                                    <span class="font-medium block">${course.location}</span>
+                                    <span class="text-slate-400 text-xs">${course.address}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 text-slate-600">
+                                ${createIcon('user', `mt-0.5 ${primaryColorText} shrink-0`)}
+                                <span class="text-sm italic">${course.age}</span>
+                            </div>
+                            
+                            <!-- KLICKBARE E-Mail-Adresse --><a 
+                                href="mailto:${course.email}"
+                                class="flex items-start gap-3 text-slate-600 hover:text-orange-700 transition-colors cursor-pointer group"
+                            >
+                                ${createIcon('mail', `mt-0.5 ${primaryColorText} shrink-0 group-hover:text-orange-700`)}
+                                <span class="text-sm truncate underline group-hover:no-underline" title="E-Mail senden an ${course.email}">${course.email}</span>
+                            </a>
+
+                            <!-- KLICKBARE Telefonnummer --><a
+                                href="${phoneLink}" 
+                                class="flex items-start gap-3 text-slate-600 hover:text-orange-700 transition-colors cursor-pointer group"
+                            >
+                                ${createIcon('phone', `mt-0.5 ${primaryColorText} shrink-0 group-hover:text-orange-700`)}
+                                <span class="text-sm underline group-hover:no-underline">${course.phone}</span>
+                            </a>
+                        </div>
+                        
+                        <!-- Visueller Abschluss --><div class="h-4 bg-slate-50 border-t border-slate-100"></div>
+
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function render() {
+            const filteredCourses = getFilteredCourses();
+            
+            const appHtml = `
+                <div class="min-h-screen bg-slate-50 text-slate-900">
+                    ${renderHeader()}
+
+                    <main class="max-w-6xl mx-auto px-4 py-6">
+                        ${renderFilterSection()}
+
+                        <!-- Results Count --><div class="mb-4 text-slate-500 text-sm font-medium">
+                            ${filteredCourses.length} ${filteredCourses.length === 1 ? 'Angebot' : 'Angebote'} gefunden
+                        </div>
+
+                        <!-- Cards Grid --><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${renderCards(filteredCourses)}
+                        </div>
+                    </main>
+                </div>
+            `;
+
+            rootElement.innerHTML = appHtml;
+        }
+
+        // Starte die App sofort (das Skript ist am Ende des Bodys)
+        // Die asynchrone Logo-Lade-Logik ist nicht mehr nötig, da das Logo entfernt wurde.
+        render();
+        console.log("SportFinderApp gestartet und gerendert.");
+    </script>
+</body>
+</html>
